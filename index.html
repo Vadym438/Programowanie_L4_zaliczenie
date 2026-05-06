@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head><link rel="stylesheet" href="styles.css" />
+
+</style>
+<body>
+    <div id="kontener">
+    <div id="taskList">
+    <h1>Lista zadań</h1>
+    <a href="https://github.com/Vadym438/Programowanie_L4_zaliczenie">Link do repozytorium</a></br></br>
+    <form id="form">
+        Opis zadania:</br>
+        <input type="text" id="taskDescription"> </br></br>
+        
+        Data: <input type="date" id="taskDate"></br></br>
+        
+        <button type="submit">Zapisz</button>
+    </form>
+    </div>
+    <div id="tasks">
+        
+    </div></div>
+</body>
+<script> 
+    const form = document.getElementById('form');
+    const taskDescriptionInput = document.getElementById('taskDescription');
+    const taskDateInput = document.getElementById('taskDate');
+    const taskList = document.getElementById('taskList');
+    const tasks = document.getElementById('tasks');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const taskDescription = taskDescriptionInput.value;
+        const taskDate = taskDateInput.value;
+
+        if (!taskDescription || !taskDate) {
+            alert('Proszę wypełnić wszystkie pola!');
+            return;
+        }
+
+        if (taskDescription.lenght > 128){
+            alert('Opis zadania nie może być dłuższy niż 128 znaków!');
+            return;
+        }
+
+        if (taskDescription && taskDate) {
+            const taskItem = document.createElement('div');
+            taskItem.classList.add('task');
+            taskItem.innerHTML = `
+                <small>Zadanie: ${taskDescription}</small><br>
+                <small>Data: ${taskDate}</small>
+            `;
+            tasks.appendChild(taskItem);
+
+            taskDescriptionInput.value = '';
+            taskDateInput.value = '';
+        }
+    });
+</script>
+</body>
+</html>
